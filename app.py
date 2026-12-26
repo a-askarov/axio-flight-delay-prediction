@@ -152,7 +152,7 @@ def recommend_action(row: dict) -> dict:
         carrier_delay_rate_recent >= 0.25,
         route_delay_rate_recent >= 0.25,
         congestion_pctile >= 0.75,
-        weather_score >= 2 or snow or fog or thunderstorm or wind_gust_high,
+        weather_score >= 30 or snow or fog or thunderstorm or wind_gust_high,
         departure_hour >= 17,
     ])
 
@@ -342,11 +342,11 @@ def build_user_brief(row: dict) -> dict:
         })
 
     weather_bits = []
-    if snow >= 1:
-        weather_bits.append(f"snow {snow:.1f} cm")
-    if rain >= 2:
-        weather_bits.append(f"precipitation {rain:.1f} mm")
-    if gust >= 50:
+    if snow >= 0.1:
+        weather_bits.append(f"snow {snow:.2f} cm")
+    if rain >= 0.2:
+        weather_bits.append(f"precipitation {rain:.2f} mm")
+    if gust >= 40:
         weather_bits.append(f"gusts {minutes(gust)} km/h")
     if fog:
         weather_bits.append("fog")

@@ -1,0 +1,11 @@
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Local exploratory / training notebooks
+notebooks/01_exploratory_analysis.ipynb
+notebooks/02_leakage_audit.ipynb
+notebooks/03_modeling_benchmark.ipynb
